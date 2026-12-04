@@ -1,4 +1,117 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Bar Council of India Disclaimer Modal
+    const disclaimerModal = document.getElementById('disclaimerModal');
+    const acceptCheckbox = document.getElementById('disclaimerAcceptCheckbox');
+    const acceptBox = document.getElementById('disclaimerAcceptBox');
+    const proceedBtn = document.getElementById('disclaimerProceedBtn');
+    const proceedBtnIcon = document.getElementById('proceedBtnIcon');
+    const disclaimerHint = document.getElementById('disclaimerHint');
+    const openDisclaimerBtn = document.getElementById('openDisclaimerBtn');
+
+    const DISCLAIMER_KEY = 'unitedLegalDisclaimerAccepted';
+
+    function isDisclaimerAccepted() {
+        try {
+            return sessionStorage.getItem(DISCLAIMER_KEY) === 'true';
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function syncAcceptState() {
+        if (!acceptCheckbox || !acceptBox || !proceedBtn || !proceedBtnIcon) return;
+        const checked = acceptCheckbox.checked;
+
+        acceptBox.classList.toggle('is-checked', checked);
+        if (checked) {
+            acceptBox.classList.remove('is-error');
+            if (disclaimerHint) {
+                disclaimerHint.textContent = '';
+                disclaimerHint.hidden = true;
+            }
+        }
+
+        proceedBtn.setAttribute('aria-disabled', String(!checked));
+        proceedBtnIcon.className = checked
+            ? 'fas fa-arrow-right proceed-icon'
+            : 'fas fa-lock proceed-icon';
+    }
+
+    function openDisclaimerModal(prefillAccepted = false) {
+        if (!disclaimerModal) return;
+        if (acceptCheckbox) {
+            acceptCheckbox.checked = prefillAccepted;
+        }
+        syncAcceptState();
+
+        document.documentElement.classList.add('disclaimer-active');
+        if (disclaimerHint) {
+            disclaimerHint.textContent = '';
+            disclaimerHint.hidden = true;
+        }
+        disclaimerModal.hidden = false;
+        disclaimerModal.classList.remove('is-closing');
+        requestAnimationFrame(() => {
+            disclaimerModal.classList.add('is-open');
+            if (acceptCheckbox) acceptCheckbox.focus({ preventScroll: true });
+        });
+    }
+
+    function closeDisclaimerModal() {
+        if (!disclaimerModal) return;
+        disclaimerModal.classList.add('is-closing');
+        disclaimerModal.classList.remove('is-open');
+
+        window.setTimeout(() => {
+            disclaimerModal.hidden = true;
+            disclaimerModal.classList.remove('is-closing');
+            document.documentElement.classList.remove('disclaimer-active');
+        }, 320);
+    }
+
+    if (disclaimerModal) {
+        if (!isDisclaimerAccepted()) {
+            openDisclaimerModal(false);
+        } else {
+            document.documentElement.classList.remove('disclaimer-active');
+        }
+
+        if (acceptCheckbox) {
+            acceptCheckbox.addEventListener('change', syncAcceptState);
+        }
+
+        if (proceedBtn) {
+            proceedBtn.addEventListener('click', () => {
+                if (!acceptCheckbox || !acceptCheckbox.checked) {
+                    if (acceptBox) {
+                        acceptBox.classList.remove('is-error');
+                        void acceptBox.offsetWidth;
+                        acceptBox.classList.add('is-error');
+                    }
+                    if (disclaimerHint) {
+                        disclaimerHint.textContent = 'Please check the acknowledgement box above before proceeding to the website.';
+                        disclaimerHint.hidden = false;
+                    }
+                    if (acceptCheckbox) acceptCheckbox.focus();
+                    return;
+                }
+
+                try {
+                    sessionStorage.setItem(DISCLAIMER_KEY, 'true');
+                } catch (e) {
+                    // Ignore storage restrictions
+                }
+                closeDisclaimerModal();
+            });
+        }
+
+        if (openDisclaimerBtn) {
+            openDisclaimerBtn.addEventListener('click', () => {
+                openDisclaimerModal(isDisclaimerAccepted());
+            });
+        }
+    }
+
     // Mobile Navigation Toggle
     const navToggle = document.querySelector('.mobile-nav-toggle');
     const primaryNav = document.getElementById('primary-navigation');

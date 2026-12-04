@@ -12,6 +12,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        try {
+            if (sessionStorage.getItem('unitedLegalDisclaimerAccepted') !== 'true') {
+                document.documentElement.classList.add('disclaimer-active');
+            }
+        } catch (e) {
+            document.documentElement.classList.add('disclaimer-active');
+        }
+    </script>
 </head>
 <body>
     <!-- Top Utility Bar -->
@@ -759,10 +768,67 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2012&ndash;2026 United Legal. All Rights Reserved.</p>
+                <p>&copy; 2012&ndash;2026 United Legal. All Rights Reserved. <span class="footer-sep">&bull;</span> <button type="button" class="footer-disclaimer-trigger" id="openDisclaimerBtn">Bar Council Disclaimer</button></p>
             </div>
         </div>
     </footer>
+
+    <!-- Bar Council of India Disclaimer Modal -->
+    <div id="disclaimerModal" class="disclaimer-overlay" role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle" aria-describedby="disclaimerBody" hidden>
+        <div class="disclaimer-backdrop" aria-hidden="true"></div>
+        <div class="disclaimer-dialog">
+            <!-- Institutional Header -->
+            <div class="disclaimer-header">
+                <div class="disclaimer-brand">
+                    <div class="disclaimer-crest">
+                        <img src="assets/UN.jpeg" alt="United Legal Emblem">
+                    </div>
+                    <div class="disclaimer-brand-text">
+                        <span class="disclaimer-eyebrow"><i class="fas fa-balance-scale"></i> Regulatory Notice</span>
+                        <h2 id="disclaimerTitle">DISCLAIMER</h2>
+                        <p>UNITED LEGAL &bull; ADVOCATES &amp; LEGAL CONSULTANTS</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Disclaimer Content -->
+            <div class="disclaimer-body" id="disclaimerBody">
+                <div class="disclaimer-clauses" id="disclaimerClauses">
+                    <p class="disclaimer-lead-clause">
+                        The Bar Council of India does not permit advocates to advertise or solicit work in any form or manner. By accessing this website, <span class="disclaimer-domain">https://www.unitedlegal.in</span>, you acknowledge and confirm that you are seeking information relating to United Legal on your own accord and that there has been no form of solicitation, advertisement or inducement by United Legal or its members.
+                    </p>
+
+                    <p class="disclaimer-secondary-clause">
+                        The contents of this website are for informational and educational purposes only and should not be construed as legal advice, solicitation or advertisement. No material or information provided herein shall be relied upon as a substitute for professional legal advice. United Legal shall not be liable for any consequences arising from actions taken in reliance upon the information contained on this website. All content on this website is the intellectual property of United Legal, unless otherwise stated.
+                    </p>
+                </div>
+
+                <label class="disclaimer-accept-box" id="disclaimerAcceptBox" for="disclaimerAcceptCheckbox">
+                    <input type="checkbox" id="disclaimerAcceptCheckbox" class="disclaimer-checkbox-input">
+                    <span class="disclaimer-checkbox-custom" aria-hidden="true">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="disclaimer-accept-text">
+                        I accept the above disclaimer and confirm that I am seeking information on my own accord.
+                    </span>
+                </label>
+
+                <p class="disclaimer-hint" id="disclaimerHint" role="alert" aria-live="polite" hidden></p>
+            </div>
+
+            <!-- Footer Bar -->
+            <div class="disclaimer-footer" id="disclaimerFooter">
+                <div class="disclaimer-meta">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Est. 2012 &bull; Andheri West, Mumbai</span>
+                </div>
+                <button type="button" class="btn btn-gold btn-disclaimer-proceed" id="disclaimerProceedBtn" aria-disabled="true">
+                    <i class="fas fa-lock proceed-icon" id="proceedBtnIcon"></i>
+                    <span class="proceed-label">Proceed to Website</span>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
